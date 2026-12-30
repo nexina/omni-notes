@@ -1,7 +1,7 @@
 # Omni Notes - A Project of Omni Project
 ## Simple - Minimalist - Versatile
 
-<img src="https://github.com/nexina/omni-notes/blob/master/images/preview.png">
+<img src="docs/screenshots/preview.png">
 
 Omni Notes - First app of the Omni Project"
 The goal for this app was to make the most simples, minimalist (not boring) and versatile notes app in the world.
@@ -17,3 +17,13 @@ Language : Dart
 Framework : Flutter
 Platform: Currently (Android, Windows)
 Time: 1 week
+
+# Project structure
+```
+lib/
+├── core/          # config and services
+└── features/      # main, notes, todolist, reminder, settings
+assets/            # fonts, icons, images
+```
+
+Packaging steps are in [docs/PACKAGING.md](docs/PACKAGING.md).

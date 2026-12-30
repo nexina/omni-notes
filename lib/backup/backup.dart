@@ -49,7 +49,7 @@ class _HomePageState extends State<HomePage> {
                 const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
             decoration: const BoxDecoration(
                 image: DecorationImage(
-              image: AssetImage("images/bg.jpg"),
+              image: AssetImage("assets/images/bg.jpg"),
               fit: BoxFit.fitHeight,
             )),
             child: SafeArea(
@@ -179,7 +179,7 @@ class _HomePageState extends State<HomePage> {
                           child: Row(
                             children: [
                               const Image(
-                                image: AssetImage("images/omni_notes_t.png"),
+                                image: AssetImage("assets/icons/omni_notes_t.png"),
                                 height: 35.0,
                               ),
                               Container(
@@ -214,7 +214,7 @@ class _HomePageState extends State<HomePage> {
                             ),
                           ),
                           child: const Image(
-                              image: AssetImage("images/settings.png")),
+                              image: AssetImage("assets/icons/settings.png")),
                         ),
                       ],
                     ),

@@ -1,0 +1,52 @@
+name: omni-notes
+version: 1.0.0
+summary: Minimalist notes, to-do lists and reminders
+description: |
+  Omni Notes is a minimalist, versatile app for notes, to-do lists and reminders, with search and a custom background image.
+
+title: Omni Notes
+contact: https://github.com/nexina/omni-notes/issues
+issues: https://github.com/nexina/omni-notes/issues
+source-code: https://github.com/nexina/omni-notes
+website: https://nexina.github.io/omni/
+
+confinement: strict
+base: core22
+grade: stable
+icon: snap/gui/omni-notes.png
+
+apps:
+  omni-notes:
+    command: omni_notes
+    extensions: [gnome]
+    plugs:
+      - network
+      - home
+      - removable-media
+      - desktop
+      - desktop-legacy
+      - wayland
+      - x11
+      - opengl
+
+parts:
+  omni-notes:
+    source: .
+    plugin: flutter
+    flutter-target: lib/main.dart
+    build-packages:
+      - clang
+      - cmake
+      - ninja-build
+      - pkg-config
+      - libgtk-3-dev
+      - liblzma-dev
+    stage-packages:
+      # file_picker shells out to zenity for the background image dialog
+      - zenity
+    override-build: |
+      # Clean any pre-existing build directory that may have CMake cache from host
+      rm -rf build
+      snapcraftctl build
+      install -Dm644 linux/nexina.omni.notes.png $SNAPCRAFT_PART_INSTALL/usr/share/icons/hicolor/512x512/apps/nexina.omni.notes.png
+      install -Dm644 linux/nexina.omni.notes.metainfo.xml $SNAPCRAFT_PART_INSTALL/usr/share/metainfo/nexina.omni.notes.metainfo.xml

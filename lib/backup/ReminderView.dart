@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:omni_notes/view/main.dart';
 
 class ReminderView extends StatelessWidget {
   const ReminderView({super.key});

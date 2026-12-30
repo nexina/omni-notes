@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Omni Notes
+Comment=Minimalist notes, to-do lists and reminders
+Exec=omni_notes
+Icon=nexina.omni.notes
+Type=Application
+Terminal=false
+Categories=Utility;
+StartupWMClass=nexina.omni.notes

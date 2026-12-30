@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>nexina.omni.notes</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <name>Omni Notes</name>
+  <summary>Minimalist notes, to-do lists and reminders</summary>
+  <developer id="nexina.omni">
+    <name>NEXINA</name>
+  </developer>
+  <description>
+    <p>Omni Notes is a minimalist, versatile app for notes, to-do lists and reminders, with search and a custom background image.</p>
+  </description>
+  <launchable type="desktop-id">nexina.omni.notes.desktop</launchable>
+  <url type="homepage">https://github.com/nexina/omni-notes</url>
+  <url type="bugtracker">https://github.com/nexina/omni-notes/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/nexina/omni-notes/master/docs/screenshots/preview.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.0.0" date="2026-12-30" />
+  </releases>
+</component>

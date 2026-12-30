@@ -5,6 +5,7 @@ import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.BroadcastReceiver
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
@@ -13,7 +14,11 @@ import androidx.core.content.getSystemService
 import java.text.SimpleDateFormat
 import java.util.Locale
 
-class ReminderAlert {
+class ReminderAlert : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        // This method is called when the BroadcastReceiver is receiving an Intent broadcast.
+    }
+
     public fun scheduleReminder(context: Context, title: String, content: String, time: Long, nid: Int, cid: String) {
         val intent = Intent(context, ReminderView::class.java)
 
