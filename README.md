@@ -44,7 +44,7 @@ flutter pub get
 flutter run -d linux      # or: -d windows, or an Android device ID
 ```
 
-To publish to the Microsoft Store, Google Play, Flathub or the Snap Store, see [docs/PACKAGING.md](docs/PACKAGING.md).
+To publish to the Microsoft Store, Google Play or the Snap Store, see [docs/PACKAGING.md](docs/PACKAGING.md).
 
 ## Project structure
 

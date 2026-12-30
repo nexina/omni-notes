@@ -36,9 +36,6 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
-/flatpak/generated/
-/build-dir/
-.flatpak-builder/
 *.snap
 
 # Symbolication related

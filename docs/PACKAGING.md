@@ -41,14 +41,6 @@ snapcraft upload --release=edge omni-notes_1.0.0_amd64.snap
 snapcraft release omni-notes <revision> stable                  # after testing edge
 ```
 
-## Linux (Flatpak)
-
-```bash
-flutter build linux --release
-flatpak install flathub org.freedesktop.Platform//24.08 org.freedesktop.Sdk//24.08
-flatpak-builder --user --install --force-clean build-dir flatpak/nexina.omni.notes.yml
-```
-
 ## Reminders
 
 | Platform | Delivered when the app is closed |
