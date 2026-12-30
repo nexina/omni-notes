@@ -17,6 +17,14 @@ class SaveBackground {
   Future<void> call(String path) => repository.saveBackground(path);
 }
 
+class SaveDividers {
+  SaveDividers(this.repository);
+
+  final SettingsRepository repository;
+
+  Future<void> call(Dividers dividers) => repository.saveDividers(dividers);
+}
+
 class ClearSettings {
   ClearSettings(this.repository);
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:omni_notes/core/config/resources.dart';
 import 'package:omni_notes/core/utililty/file_picker_utils.dart';
+import 'package:omni_notes/core/utililty/utility.dart';
 import 'package:omni_notes/features/common/widget/background_builder.dart';
 import 'package:omni_notes/features/notes/presentation/bloc/note_bloc.dart';
 import 'package:omni_notes/features/notes/presentation/bloc/note_event.dart';
@@ -67,6 +68,10 @@ class SettingsPage extends StatelessWidget {
                       SettingsTile(
                         label: 'Background Image',
                         onPressed: () => _changeBackground(context),
+                      ),
+                      const SettingsTile(
+                        label: 'Website',
+                        onPressed: openWebsite,
                       ),
                       SettingsTile(
                         label: 'Clear Data',

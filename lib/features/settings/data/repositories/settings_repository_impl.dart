@@ -15,5 +15,9 @@ class SettingsRepositoryImpl implements SettingsRepository {
       localDataSource.saveBackground(path);
 
   @override
+  Future<void> saveDividers(Dividers dividers) =>
+      localDataSource.saveDividers(dividers);
+
+  @override
   Future<void> clear() => localDataSource.clear();
 }

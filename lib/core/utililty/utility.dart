@@ -7,6 +7,8 @@ import 'package:url_launcher/url_launcher.dart';
 bool isMobileLayout(double width) =>
     Platform.isAndroid || Platform.isIOS || width < 600;
 
+Future<void> openWebsite() => launchUrl(Uri.parse('https://omni.nexina.io/'));
+
 /// Opens one of the project links, whose addresses are kept online.
 Future<void> openProjectLink(String name) async {
   final response = await http.get(

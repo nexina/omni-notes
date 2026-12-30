@@ -6,7 +6,9 @@ class TaskState {
   final List<Task> tasks;
   final String query;
 
-  List<Task> get visible => tasks
-      .where((t) => t.name.toLowerCase().contains(query.toLowerCase()))
-      .toList();
+  /// Tasks whose name, or a subtask's name, contains the query.
+  List<Task> get visible =>
+      tasks.where((task) => [task, ...task.subtasks].any(_matches)).toList();
+
+  bool _matches(Task t) => t.name.toLowerCase().contains(query.toLowerCase());
 }

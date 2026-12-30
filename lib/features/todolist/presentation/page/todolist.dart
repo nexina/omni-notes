@@ -24,9 +24,16 @@ class ToDoListPage extends StatelessWidget {
           return TaskItem(
             key: ValueKey(task.id),
             task: task,
+            searching: state.query.isNotEmpty,
+            onToggleSubtasks: () => bloc.add(ToggleSubtasksEvent(task.id)),
             onRename: (name) => bloc.add(RenameTaskEvent(task.id, name)),
             onToggle: () => bloc.add(ToggleTaskEvent(task.id)),
             onDelete: () => bloc.add(DeleteTaskEvent(task.id)),
+            onAddSubtask: () => bloc.add(AddSubtaskEvent(task.id)),
+            onRenameSubtask: (id, name) =>
+                bloc.add(RenameSubtaskEvent(task.id, id, name)),
+            onToggleSubtask: (id) => bloc.add(ToggleSubtaskEvent(task.id, id)),
+            onDeleteSubtask: (id) => bloc.add(DeleteSubtaskEvent(task.id, id)),
           );
         },
       ),

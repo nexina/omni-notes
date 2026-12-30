@@ -67,6 +67,7 @@ Future<void> init({required ReminderNotifier notifier}) async {
   getIt.registerLazySingleton(() => SaveReminders(getIt()));
   getIt.registerLazySingleton(() => GetSettings(getIt()));
   getIt.registerLazySingleton(() => SaveBackground(getIt()));
+  getIt.registerLazySingleton(() => SaveDividers(getIt()));
   getIt.registerLazySingleton(() => ClearSettings(getIt()));
 
   /// BLoCs
@@ -83,6 +84,7 @@ Future<void> init({required ReminderNotifier notifier}) async {
     () => SettingsBloc(
       getSettings: getIt(),
       saveBackground: getIt(),
+      saveDividers: getIt(),
       clearSettings: getIt(),
     ),
   );

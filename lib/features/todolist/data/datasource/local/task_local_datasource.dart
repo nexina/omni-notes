@@ -17,11 +17,26 @@ class TaskLocalDataSourceImpl implements TaskLocalDataSource {
   @override
   List<Task> getTasks() => [
     for (final (index, row) in _storage.read().indexed)
-      Task(id: index, name: row[0], done: row[1] == '1'),
+      Task(
+        id: index,
+        name: row[0],
+        done: row[1] == '1',
+        subtasks: [
+          for (var i = 2; i + 1 < row.length; i += 2)
+            Task(id: i ~/ 2 - 1, name: row[i], done: row[i + 1] == '1'),
+        ],
+      ),
   ];
 
   @override
   Future<void> saveTasks(List<Task> tasks) => _storage.write([
-    for (final task in tasks) [task.name, task.done ? '1' : '0'],
+    // A row is the task's name and state, then the same for each subtask.
+    for (final task in tasks)
+      [
+        for (final t in [task, ...task.subtasks]) ...[
+          t.name,
+          t.done ? '1' : '0',
+        ],
+      ],
   ]);
 }
