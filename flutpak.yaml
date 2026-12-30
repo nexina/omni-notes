@@ -1,0 +1,23 @@
+app-id: nexina.omni.notes
+command: omni_notes
+repo-url: https://github.com/nexina/omni-notes.git
+runtime-version: '24.08'
+
+metainfo-path: linux/nexina.omni.notes.metainfo.xml
+desktop-entry-path: linux/nexina.omni.notes.desktop
+
+icons:
+  - size: 512x512
+    path: linux/nexina.omni.notes.png
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --share=ipc
+  - --share=network
+  - --filesystem=xdg-pictures
+  - --talk-name=org.freedesktop.Notifications
+
+flutter:
+  ref: '3.47.5'

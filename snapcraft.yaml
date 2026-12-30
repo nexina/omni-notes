@@ -5,6 +5,7 @@ description: |
   Omni Notes is a minimalist, versatile app for notes, to-do lists and reminders, with search and a custom background image.
 
 title: Omni Notes
+license: MIT
 contact: https://github.com/nexina/omni-notes/issues
 issues: https://github.com/nexina/omni-notes/issues
 source-code: https://github.com/nexina/omni-notes
@@ -41,9 +42,6 @@ parts:
       - pkg-config
       - libgtk-3-dev
       - liblzma-dev
-    stage-packages:
-      # file_picker shells out to zenity for the background image dialog
-      - zenity
     override-build: |
       # Clean any pre-existing build directory that may have CMake cache from host
       rm -rf build

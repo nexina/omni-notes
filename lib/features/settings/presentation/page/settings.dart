@@ -1,68 +1,86 @@
 import 'package:flutter/material.dart';
-import 'package:omni_notes/features/settings/presentation/widget/settings_view.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:omni_notes/core/config/resources.dart';
+import 'package:omni_notes/core/utililty/file_picker_utils.dart';
+import 'package:omni_notes/features/common/widget/background_builder.dart';
+import 'package:omni_notes/features/notes/presentation/bloc/note_bloc.dart';
+import 'package:omni_notes/features/notes/presentation/bloc/note_event.dart';
+import 'package:omni_notes/features/reminder/presentation/bloc/reminder_bloc.dart';
+import 'package:omni_notes/features/reminder/presentation/bloc/reminder_event.dart';
+import 'package:omni_notes/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:omni_notes/features/settings/presentation/bloc/settings_event.dart';
+import 'package:omni_notes/features/settings/presentation/widget/about_header.dart';
+import 'package:omni_notes/features/settings/presentation/widget/settings_tile.dart';
+import 'package:omni_notes/features/todolist/presentation/bloc/task_bloc.dart';
+import 'package:omni_notes/features/todolist/presentation/bloc/task_event.dart';
 
-import 'dart:async';
-import 'package:flutter/services.dart';
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
 
-class SettingsViewController extends StatefulWidget {
-  const SettingsViewController({super.key});
-
-  @override
-  State<SettingsViewController> createState() => _SettingsViewControllerState();
-}
-
-class _SettingsViewControllerState extends State<SettingsViewController> {
-  bool isPickerOpen = false;
-
-  void setIsPickerOpen(bool isPickerOpen) {
-    setState(() {
-      isPickerOpen = isPickerOpen;
-    });
+  Future<void> _changeBackground(BuildContext context) async {
+    final bloc = context.read<SettingsBloc>();
+    final path = await pickImagePath();
+    if (path != null) bloc.add(ChangeBackgroundEvent(path));
   }
 
-  bool getIsPickerOpen() {
-    return isPickerOpen;
-  }
-
-  static const platform = MethodChannel('nexina.omni.notes/reminder');
-// Get battery level.
-  String _batteryLevel = 'Unknown battery level.';
-
-  Future<void> _getBatteryLevel() async {
-    String batteryLevel;
-    try {
-      final result = await platform.invokeMethod<int>('getBatteryLevel');
-      batteryLevel = 'Battery level at $result % .';
-    } on PlatformException catch (e) {
-      batteryLevel = "Failed to get battery level: '${e.message}'.";
-    }
-
-    setState(() {
-      _batteryLevel = batteryLevel;
-    });
-  }
-
-  Future<void> _setScheduledReminder(
-      String title, String content, int time, int nid, String cid) async {
-    final result = await platform.invokeMethod<dynamic>(
-      'setReminder',
-      {
-        'title': title,
-        'content': content,
-        'time': time,
-        'nid': nid,
-        'cid': cid,
-      },
+  Future<void> _clearData(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Clear all data?'),
+        content: const Text(
+          'This deletes every note, task and reminder on this device.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Clear'),
+          ),
+        ],
+      ),
     );
-    print("Reminder Set Successfully: $result");
+    if (confirmed != true || !context.mounted) return;
+    context.read<NoteBloc>().add(const ClearNotesEvent());
+    context.read<TaskBloc>().add(const ClearTasksEvent());
+    context.read<ReminderBloc>().add(const ClearRemindersEvent());
+    context.read<SettingsBloc>().add(const ResetSettingsEvent());
   }
 
   @override
   Widget build(BuildContext context) {
-    return SettingsView(
-      setIsPickerOpen: setIsPickerOpen,
-      getIsPickerOpen: getIsPickerOpen,
-      setScheduledReminder: _setScheduledReminder,
+    return Scaffold(
+      body: BackgroundBuilder(
+        child: SafeArea(
+          child: Column(
+            children: [
+              const AboutHeader(),
+              Expanded(
+                child: ColoredBox(
+                  color: Resources.primaryBackgroundColor,
+                  child: ListView(
+                    padding: EdgeInsets.zero,
+                    children: [
+                      SettingsTile(
+                        label: 'Background Image',
+                        onPressed: () => _changeBackground(context),
+                      ),
+                      SettingsTile(
+                        label: 'Clear Data',
+                        color: const Color.fromARGB(255, 255, 137, 129),
+                        onPressed: () => _clearData(context),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

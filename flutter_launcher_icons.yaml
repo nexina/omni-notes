@@ -1,0 +1,19 @@
+# Regenerate with: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  image_path: assets/icons/omni_notes.png
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: assets/icons/launcher/foreground.png
+  adaptive_icon_foreground_inset: 0
+  adaptive_icon_monochrome: assets/icons/launcher/foreground.png
+  ios: true
+  image_path_ios: assets/icons/launcher/square.png
+  remove_alpha_ios: true
+  web:
+    generate: true
+    image_path: assets/icons/omni_notes.png
+    background_color: "#FFFFFF"
+    theme_color: "#FFFFFF"
+  macos:
+    generate: true
+    image_path: assets/icons/omni_notes.png

@@ -1,3 +1,13 @@
+import java.util.Properties
+
+// Release signing comes from a .env file in the project root, with KEY_ALIAS,
+// KEY_PASSWORD, STORE_PASSWORD and STORE_FILE (relative to android/app).
+// Without it, release builds are signed with the debug key.
+val env = Properties().apply {
+    val file = rootProject.projectDir.parentFile.resolve(".env")
+    if (file.exists()) file.reader().use { load(it) }
+}
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -6,11 +16,12 @@ plugins {
 }
 
 android {
-    namespace = "com.example.omni_notes"
-    compileSdk = flutter.compileSdkVersion
+    namespace = "nexina.omni.notes"
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -20,26 +31,33 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.omni_notes"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        applicationId = "nexina.omni.notes"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (!env.isEmpty) {
+            create("release") {
+                keyAlias = env.getProperty("KEY_ALIAS")
+                keyPassword = env.getProperty("KEY_PASSWORD")
+                storeFile = file(env.getProperty("STORE_FILE"))
+                storePassword = env.getProperty("STORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 }
 dependencies {
-    implementation("androidx.appcompat:appcompat:1.7.0")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 flutter {

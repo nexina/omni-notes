@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.0.6 <4.0.0'
+  sdk: ^3.12.0
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -34,14 +34,18 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.2
-  intl: ^0.18.1
-  path_provider: ^2.1.0
-  shared_preferences: ^2.5.3
+  cupertino_icons: ^1.0.8
+  intl: ^0.20.2
+  shared_preferences: ^2.5.4
   # file_picker: ^6.1.1
   url_launcher: ^6.2.2
   http: ^1.1.2
-  file_picker: ^9.0.2
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.0
+  flutter_bloc: ^9.1.1
+  get_it: ^9.2.0
+  go_router: ^17.0.1
+  file_selector: ^1.1.0
 
 dev_dependencies:
   flutter_test:
@@ -52,8 +56,9 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^2.0.0
+  flutter_lints: ^6.0.0
   msix: ^3.16.7
+  flutter_launcher_icons: ^0.14.4
 
 msix_config:
   display_name: Omni Notes
@@ -63,6 +68,11 @@ msix_config:
   store: true
   logo_path: assets/icons/omni_notes.png
   capabilities: internetClient
+  # Lets Windows open the app when a reminder notification is clicked.
+  toast_activator:
+    clsid: 7f0d3c1e-5b8a-4f57-9a43-2c6e1d9b4a70
+    arguments: "-ToastActivated"
+    display_name: Omni Notes
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

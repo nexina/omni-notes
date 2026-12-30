@@ -2,6 +2,7 @@
 <component type="desktop-application">
   <id>nexina.omni.notes</id>
   <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
   <name>Omni Notes</name>
   <summary>Minimalist notes, to-do lists and reminders</summary>
   <developer id="nexina.omni">

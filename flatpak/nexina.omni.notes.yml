@@ -12,6 +12,7 @@ finish-args:
   - --socket=wayland
   - --device=dri
   - --filesystem=xdg-pictures
+  - --talk-name=org.freedesktop.Notifications
 modules:
   - name: omni-notes
     buildsystem: simple

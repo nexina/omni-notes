@@ -17,9 +17,20 @@ flutter build windows --release
 
 ## Android
 
+For a Play Store build, put a `.env` file in the project root (never commit it):
+
+```
+KEY_ALIAS=upload
+KEY_PASSWORD=...
+STORE_PASSWORD=...
+STORE_FILE=upload-keystore.jks   # relative to android/app
+```
+
 ```bash
 flutter build appbundle --release
 ```
+
+Without `.env` the build is signed with the debug key, which the Play Store rejects.
 
 ## Linux (Snap)
 
@@ -38,4 +49,13 @@ flatpak install flathub org.freedesktop.Platform//24.08 org.freedesktop.Sdk//24.
 flatpak-builder --user --install --force-clean build-dir flatpak/nexina.omni.notes.yml
 ```
 
-The background image picker needs `zenity`, which the Flatpak does not bundle yet.
+## Reminders
+
+| Platform | Delivered when the app is closed |
+| --- | --- |
+| Android | Yes. Some manufacturers' battery savers can delay or block them. |
+| Windows | Yes. Deleting a reminder also removes its notification. |
+| Linux | No. Linux has no notification scheduler; missed ones show at next start. |
+
+Google Play restricts `USE_EXACT_ALARM` to alarm and calendar apps. If a review
+rejects it, keep only `SCHEDULE_EXACT_ALARM` (and remove its `maxSdkVersion`).

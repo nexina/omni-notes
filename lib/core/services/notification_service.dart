@@ -1,159 +1,125 @@
-// import 'package:awesome_notifications/awesome_notifications.dart';
-// import 'package:intl/intl.dart';
-// import 'package:omni_notes/backup/ReminderView.dart';
-// import 'package:omni_notes/main.dart';
-// import 'package:flutter/material.dart';
-// import 'package:omni_notes/reminder.dart';
+import 'dart:io';
 
-// class NotificationService {
-//   static Future<void> initilizeNotification() async {
-//     await AwesomeNotifications().initialize(
-//       null,
-//       [
-//         NotificationChannel(
-//           channelGroupKey: "hight_importance_channel",
-//           channelKey: 'high_importance_channel',
-//           channelName: 'Basic notifications',
-//           channelDescription: 'Notification channel for basic tests',
-//           defaultColor: Colors.teal,
-//           ledColor: Colors.teal,
-//           playSound: true,
-//           enableVibration: true,
-//           importance: NotificationImportance.High,
-//           channelShowBadge: true,
-//           onlyAlertOnce: true,
-//           //criticalAlerts: true,
-//         )
-//       ],
-//       channelGroups: [
-//         NotificationChannelGroup(
-//             channelGroupKey: 'high_importance_channel_group',
-//             channelGroupName: 'Grouped notifications')
-//       ],
-//       //debug: true
-//     );
+import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/timezone.dart' as tz;
 
-//     await AwesomeNotifications()
-//         .isNotificationAllowed()
-//         .then((isAllowed) async {
-//       if (!isAllowed) {
-//         await AwesomeNotifications().requestPermissionToSendNotifications();
-//       }
-//     });
+/// What the reminder store needs from the operating system.
+abstract class ReminderNotifier {
+  /// Whether the OS can deliver a notification while the app is closed.
+  bool get canSchedule;
 
-//     await AwesomeNotifications().setListeners(
-//         onActionReceivedMethod: onActionReceivedMethod,
-//         onNotificationCreatedMethod: onNotificationCeatedMethod,
-//         onDismissActionReceivedMethod: onDismissActionReceivedMethod,
-//         onNotificationDisplayedMethod: onNotificationDisplayedMethod);
-//   }
+  Future<void> requestPermission();
+  Future<void> schedule(int id, String title, DateTime time);
+  Future<void> showNow(int id, String title);
+  Future<void> cancel(int id);
+}
 
-//   static Future<void> onNotificationCeatedMethod(
-//       ReceivedNotification receivedNotification) async {
-//     debugPrint(
-//         'onNotificationCreatedMethod: ${receivedNotification.toString()}');
-//   }
+class LocalReminderNotifier implements ReminderNotifier {
+  final _plugin = FlutterLocalNotificationsPlugin();
 
-//   static Future<void> onActionReceivedMethod(
-//       ReceivedAction receivedAction) async {
-//     debugPrint('onNotificationCreatedMethod: ${receivedAction.toString()}');
-//     final payload = receivedAction.payload ?? {};
-//     if (payload["navigate"] == "true") {
-//       app.navigatorKey.currentState?.push(
-//         MaterialPageRoute(
-//           builder: (context) => const ReminderView(),
-//         ),
-//       );
-//     }
-//   }
+  static const _details = NotificationDetails(
+    android: AndroidNotificationDetails(
+      'reminders',
+      'Reminders',
+      importance: Importance.max,
+      priority: Priority.high,
+      category: AndroidNotificationCategory.reminder,
+    ),
+    iOS: DarwinNotificationDetails(),
+    macOS: DarwinNotificationDetails(),
+    linux: LinuxNotificationDetails(urgency: LinuxNotificationUrgency.critical),
+    windows: WindowsNotificationDetails(),
+  );
 
-//   static Future<void> onDismissActionReceivedMethod(
-//       ReceivedAction receivedAction) async {}
+  /// Linux has no notification scheduler, so the app must be running there.
+  @override
+  bool get canSchedule => !Platform.isLinux;
 
-//   static Future<void> onNotificationDisplayedMethod(
-//       ReceivedNotification receivedNotification) async {
-//     print('onNotificationDisplayedMethod called');
-//     print('ReceivedNotification id: ${receivedNotification.id}');
-//     ReminderListState().changeStatus(receivedNotification.id!);
-//     print('changeStatus called');
-//     print('remList value: ${remList[receivedNotification.id!][2]}');
-//   }
+  Future<void> init() async {
+    await _plugin.initialize(
+      settings: const InitializationSettings(
+        android: AndroidInitializationSettings('ic_notification'),
+        iOS: DarwinInitializationSettings(),
+        macOS: DarwinInitializationSettings(),
+        linux: LinuxInitializationSettings(defaultActionName: 'Open'),
+        windows: WindowsInitializationSettings(
+          appName: 'Omni Notes',
+          appUserModelId: 'nexina.omni.notes',
+          // Lets installer builds, which lack package identity, remove
+          // notifications that are already showing.
+          groupName: 'reminders',
+          // Must match toast_activator.clsid in pubspec.yaml.
+          guid: '7f0d3c1e-5b8a-4f57-9a43-2c6e1d9b4a70',
+        ),
+      ),
+    );
+  }
 
-//   static Future<void> showNotification({
-//     required final int id,
-//     required final String title,
-//     final String? sumamry,
-//     final Map<String, String>? payload,
-//     final ActionType actionType = ActionType.Default,
-//     final NotificationLayout notificationLayout = NotificationLayout.Default,
-//     final NotificationCategory? category,
-//     final String? bigPicture,
-//     final List<NotificationActionButton>? actionButtons,
-//     final bool scheduled = false,
-//     final DateTime? scheduledTime,
-//     final Function? onNotificationDisplayedMethod,
-//   }) async {
-//     assert(!scheduled || (scheduled && scheduledTime != null));
-//     await AwesomeNotifications().createNotification(
-//         content: NotificationContent(
-//           id: id,
-//           channelKey: 'high_importance_channel',
-//           title: title,
-//           summary: sumamry,
-//           payload: payload,
-//           actionType: actionType,
-//           notificationLayout: notificationLayout,
-//           category: category,
-//           bigPicture: bigPicture,
-//           fullScreenIntent: true,
-//           //body: "You have a new Reminder !",
-//           wakeUpScreen: true,
-//           showWhen: true,
-//         ),
-//         actionButtons: actionButtons,
-//         schedule: scheduled
-//             ? NotificationCalendar(
-//                 year: scheduledTime!.year,
-//                 month: scheduledTime.month,
-//                 day: scheduledTime.day,
-//                 hour: scheduledTime.hour,
-//                 minute: scheduledTime.minute,
-//                 second: 0,
-//                 millisecond: 0,
-//                 timeZone:
-//                     await AwesomeNotifications().getLocalTimeZoneIdentifier(),
-//                 repeats: false,
-//                 allowWhileIdle: true,
-//                 preciseAlarm: true)
-//             : null);
+  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
 
-//     print("Create : " + scheduledTime.toString());
-//   }
+  @override
+  Future<void> requestPermission() async {
+    await _android?.requestNotificationsPermission();
+  }
 
-//   static Future<void> updateScheduledNotification({
-//     required final int id,
-//     required final String newTitle,
-//     required final String newTime,
-//   }) async {
-//     await AwesomeNotifications().cancel(id);
-//     await showNotification(
-//       id: id,
-//       title: newTitle,
-//       scheduled: true,
-//       category: NotificationCategory.Reminder,
-//       scheduledTime: DateFormat("dd MMM yyyy, hh:mm a").parse(newTime),
-//     );
+  @override
+  Future<void> schedule(int id, String title, DateTime time) async {
+    if (!canSchedule || !time.isAfter(DateTime.now())) return;
+    final exact = await _android?.canScheduleExactNotifications() ?? true;
+    await _plugin.zonedSchedule(
+      id: id,
+      title: title,
+      body: 'Omni Notes reminder',
+      // A one-off instant, so UTC is enough and no zone lookup is needed.
+      scheduledDate: tz.TZDateTime.from(time, tz.UTC),
+      notificationDetails: _details,
+      androidScheduleMode: exact
+          ? AndroidScheduleMode.exactAllowWhileIdle
+          : AndroidScheduleMode.inexactAllowWhileIdle,
+    );
+  }
 
-//     print("Update : " + newTime);
-//   }
+  @override
+  Future<void> showNow(int id, String title) => _plugin.show(
+    id: id,
+    title: title,
+    body: 'Omni Notes reminder',
+    notificationDetails: _details,
+  );
 
-//   static Future<void> cancelNotification({
-//     required final int id,
-//   }) async {
-//     await AwesomeNotifications().cancel(id);
-//   }
+  @override
+  Future<void> cancel(int id) => _plugin.cancel(id: id);
+}
 
-//   static Future<void> clearAllScheduledNotifications() async {
-//     await AwesomeNotifications().cancelAllSchedules();
-//   }
-// }
+/// Used until the platform plugin is ready, and if it fails to start.
+class SilentNotifier implements ReminderNotifier {
+  @override
+  bool get canSchedule => false;
+  @override
+  Future<void> requestPermission() async {}
+  @override
+  Future<void> schedule(int id, String title, DateTime time) async {}
+  @override
+  Future<void> showNow(int id, String title) async {
+    debugPrint('Reminder due, but notifications are unavailable: $title');
+  }
+
+  @override
+  Future<void> cancel(int id) async {}
+}
+
+/// The platform notifier, or a silent one if notifications cannot start.
+Future<ReminderNotifier> createNotifier() async {
+  final notifier = LocalReminderNotifier();
+  try {
+    await notifier.init();
+    return notifier;
+  } catch (e) {
+    debugPrint('Notifications unavailable: $e');
+    return SilentNotifier();
+  }
+}

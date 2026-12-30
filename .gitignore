@@ -3,6 +3,9 @@
 *.log
 *.pyc
 *.swp
+.env
+*.jks
+*.keystore
 .DS_Store
 .atom/
 .build/
@@ -32,6 +35,8 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+/coverage/
+/flatpak/generated/
 /build-dir/
 .flatpak-builder/
 *.snap
